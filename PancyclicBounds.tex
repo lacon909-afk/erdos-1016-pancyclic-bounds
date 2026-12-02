@@ -1,0 +1,98 @@
+﻿% !TEX TS-program = lualatex
+% !TEX encoding = UTF-8
+\documentclass[a4paper,11pt,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amsthm,booktabs}
+\usepackage{unicode-math}
+\setmathfont{Latin Modern Math}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={稀疏全泛圈图的连续阶数上界}}
+\setlength{\parskip}{0.33em}
+\setlength{\parindent}{2em}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}{引理}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries 稀疏全泛圈图的连续阶数上界}\\[0.45em]
+  {\large Erdős 第 1016 题相关的有限阶数上界}
+\end{center}
+
+\noindent\textbf{摘要}\quad
+我们给出一个十弦的 $596$ 阶全泛圈图和一个十一弦的 $1172$ 阶全泛圈图。构造的前六条弦给出所有长度 $3$ 至 $20$ 的圈，并在同一段上提供 $36$ 种连续的路径长度。逐段附加弦可控制长圈区间，由此得到一族连续阶数上的上界。
+
+\section{结论与具体构造}
+全泛圈图指在 $n$ 个顶点上包含每一种长度 $3,4,\ldots,n$ 的简单圈的简单图。令 $h(n)$ 为这类图的最少边数减去 $n$。Erdős 第 1016 题询问 $h(n)$ 的渐近下界，KNT 已公开相应的渐近等式及 Lean 证明。本文研究具体阶数上的构造。 \cite{erdos,knt}
+
+\begin{theorem}\label{thm:bound}
+对整数 $0\le r\le17$，若 $39+2r\le n\le36\cdot2^r+20$，则 $h(n)\le r+6$。
+特别地，$47\le n\le596$ 时有 $h(n)\le10$，而 $49\le n\le1172$ 时有 $h(n)\le11$。
+\end{theorem}
+
+在阶数 $596$ 的情形，取底圈 $0,1,\ldots,595,0$，加入以下十条弦。
+\[
+\begin{gathered}
+ (0,2),\ (2,5),\ (3,10),\ (10,19),\ (1,19),\ (19,38),\\
+ (38,75),\ (75,148),\ (148,293),\ (293,582).
+\end{gathered}
+\]
+这些边彼此不同，也都不是底圈的边，故边数恰为 $596+10=606$。在 $1172$ 阶的情形保留这十条弦，另加 $(582,1159)$。
+
+\section{六条弦给出的短圈与路径}
+在顺序路径 $0,1,\ldots,38$ 上加入上列前六条弦。记号 $a,\ldots,b$ 表示沿着底路径依次经过整数顶点。
+从 $2$ 到 $10$ 有下列四条简单路径。
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+长度 & 路径\\
+\midrule
+$2$ & $2,3,10$\\
+$4$ & $2,5,4,3,10$\\
+$6$ & $2,5,6,7,8,9,10$\\
+$8$ & $2,3,\ldots,10$\\
+\bottomrule
+\end{tabular}
+\end{center}
+三角形 $0,1,2,0$ 和四边形 $2,3,4,5,2$ 给出长度 $3,4$。从 $1$ 出发，可走边 $(1,2)$ 或路径 $1,0,2$，再任选表中一条路到 $10$。从 $10$ 到 $19$ 可走弦或长度为 $9$ 的底路径，最后经弦 $(19,1)$ 闭合。所得路线都只有起点在闭合时重复，长度为 $5+\epsilon+2j+8\eta$，其中 $\epsilon,\eta\in\{0,1\}$ 且 $0\le j\le3$，正好覆盖 $5$ 至 $20$。
+
+\clearpage
+同样地，从 $0$ 到 $2$ 可走弦或路径 $0,1,2$，再接表中的路径和 $10$ 到 $19$ 的两种选项，得到长度 $4$ 至 $19$ 的简单路径。另外，$0,1,19$ 和 $0,2,1,19$ 补足长度 $2,3$。从 $19$ 到 $38$ 再走弦或底路径，分别增加 $1$ 或 $19$，因此从 $0$ 到 $38$ 的路径可取长度 $3$ 至 $38$ 中的任意值。记其相对于顺序路径所省的边数为 $w$，则可实现所有 $0\le w\le35$。
+
+\section{增加弦并闭合长圈}
+\begin{proof}[定理~\ref{thm:bound} 的证明]
+在当前右端点 $b$ 之后附接一段长度为 $d+1$ 的底路径，并加上此段两端的弦 $(b,b+d+1)$。使用该弦可省去 $d$ 条边。若原可省去的边数覆盖整数区间 $[0,W]$，取 $1\le d\le W+1$ 后，新的可省边数区间就是
+\[
+ [0,W]\cup[d,W+d]=[0,W+d].
+\]
+重复 $r$ 次后，可令 $W$ 取 $[35+r,\,36\cdot2^r-1]$ 中任意整数。初始 $W=35$，而每个 $W$ 的下一步取值为 $[W+1,2W+1]$，相邻 $W$ 给出的整数区间相接或相交，故归纳得到所述范围。每次右端点增加 $d+1$，而 $W$ 增加 $d$，所以最终右端点是 $b=W+r+3$。
+
+对给定的 $n$，取 $W=\max\{35+r,n-21\}$。由阶数上界得 $W\le36\cdot2^r-1$。由 $n\ge39+2r$ 及 $r\le17$，有 $35+r\le n-r-4$ 且 $n-21\le n-r-4$，因此 $b\le n-1$。
+从 $0$ 到 $b$ 的每条构造路径都位于顶点区间 $[0,b]$ 内，接上 $b,b+1,\ldots,n-1,0$ 即得简单圈。这些圈的长度覆盖 $[n-W,n]$，其下界 $n-W\le21$，与前一节已覆盖的 $[3,20]$ 无缝相接。
+
+所用的弦为前六条及各附接段的一条。各段内部不相交，每段至少含两条底边，且末端不越过 $n-1$。因此一共加入 $r+6$ 条不同的弦，得证。取 $r=4$ 和 $r=5$，依次选用 $36,72,144,288$ 及再加 $576$ 的省边数，即得到第一节的两个构造。
+\end{proof}
+
+\section{已有上界与核验}
+George、Khodkar 和 Wallis 的定理 18 中，十弦和十一弦构造的阶数上端分别为 $532$ 与 $1044$。Hongthawee 的公开计算报告给出截至 $397$ 阶的精确值，并列出适用于 $201\le n\le397$ 的九弦构造。该构造在顶点 $0$ 至 $200$ 的部分恰有 $198$ 种圈长和 $197$ 种 $0$ 到 $200$ 的路径长度，可直接枚举核验。 \cite{gkw,hong}
+
+若只在 Hongthawee 构造的另一段，即从 $200$ 沿底圈返回 $0$ 的路径内加 $q$ 条弦，该段有至多 $2^q-1$ 种圈长和 $2^q$ 条端点间的简单路径。后一上界来自把每条路径与一条固定路径取对称差，单射到该段的二元圈空间。跨越两段的圈必须各取一条端点间路径，故全图最多有 $198+(2^q-1)+197\cdot2^q$ 种圈长。全泛圈性要求 $n\le199+198\cdot2^q$，即这样加一条或两条弦的阶数上端至多为 $595$ 或 $991$。定理~\ref{thm:bound} 在相同弦数下分别达到 $596$ 和 $1172$。
+
+对任意全泛圈图，若比底圈多 $k$ 条边，二元圈空间的维数为 $k+1$，简单圈数最多为 $2^{k+1}-1$。据此可得 $9\le h(596)\le10$ 和 $10\le h(1172)\le11$。配套 Lean 文件用 \texttt{native\_decide} 核验了 $596$ 阶构造的边数及全部 $594$ 种圈长的单射图映射。两个阶数另有独立的圈空间枚举核验。
+
+\begin{thebibliography}{9}\small
+\bibitem{erdos}
+T. F. Bloom，\textit{Erdős Problem \#1016}。
+\href{https://www.erdosproblems.com/1016}{题库页面}。
+\bibitem{gkw}
+J. C. George, A. Khodkar, W. D. Wallis，\textit{Pancyclic and Bipancyclic Graphs}，2016，第 46 页。
+\href{https://doi.org/10.1007/978-3-319-31951-3_4}{第 4 章}。
+\bibitem{knt}
+KNT，\textit{The Minimum Number of Edges in a Pancyclic Graph}，2026。
+\href{https://github.com/JWKNT/erdos1016}{论文与 Lean 源码}。
+\bibitem{hong}
+N. Hongthawee，\textit{Erdős Problem \#1016: exact values of \(h(n)\) up to \(n = 397\), and the non-crossing case}。
+\href{https://github.com/opalInwza007x/erdos1016-pancyclic}{公开计算报告}。
+\end{thebibliography}
+\end{document}
